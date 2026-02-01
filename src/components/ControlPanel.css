@@ -15,6 +15,12 @@
     padding: var(--spacing-md);
 }
 
+/* Actions group siempre visible */
+.actions-group {
+    flex: 2;
+    min-width: 280px;
+}
+
 .control-group h3 {
     font-size: 0.875rem;
     font-weight: 600;
@@ -31,6 +37,28 @@
     margin-bottom: var(--spacing-md);
 }
 
+.control-buttons .btn {
+    flex: 1;
+    min-width: 120px;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Estado de éxito para botones */
+.btn-success {
+    background: var(--color-success);
+    color: white;
+    cursor: default;
+}
+
+.btn-success:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.btn:disabled {
+    opacity: 0.8;
+}
+
 .error-message {
     padding: var(--spacing-sm) var(--spacing-md);
     background: rgba(239, 68, 68, 0.1);
@@ -43,8 +71,8 @@
 
 .status-list {
     display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
 }
 
 .status-item {
@@ -111,4 +139,15 @@
     position: absolute;
     left: 0;
     color: var(--color-accent-primary);
+}
+
+/* Responsive - asegurar visibilidad */
+@media (max-width: 768px) {
+    .control-panel {
+        flex-direction: column;
+    }
+
+    .control-group {
+        min-width: 100%;
+    }
 }

@@ -1,4 +1,4 @@
-/* Piano Key Styles */
+/* Piano Key Styles - Dynamic Sizing */
 
 .piano-key {
     position: relative;
@@ -10,11 +10,15 @@
     justify-content: flex-end;
     align-items: center;
     padding-bottom: var(--spacing-sm);
+    flex-shrink: 0;
 }
 
-/* White Keys */
+/* White Keys - Ancho dinámico basado en contenedor */
 .piano-key.white {
-    width: 40px;
+    /* 52 teclas blancas en 88 teclas, usar calc para escalar */
+    width: calc(100% / 52);
+    min-width: 14px;
+    max-width: 40px;
     height: 100%;
     background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 90%, #e0e0e0 100%);
     border: 1px solid #ccc;
@@ -38,14 +42,16 @@
     transform: translateY(2px);
 }
 
-/* Black Keys */
+/* Black Keys - Proporcional a teclas blancas */
 .piano-key.black {
-    width: 24px;
+    width: calc(100% / 52 * 0.6);
+    min-width: 10px;
+    max-width: 26px;
     height: 60%;
     background: linear-gradient(180deg, #3a3a3a 0%, #1a1a1a 80%, #0a0a0a 100%);
     border: 1px solid #000;
-    margin-left: -12px;
-    margin-right: -12px;
+    margin-left: calc(-100% / 52 * 0.3);
+    margin-right: calc(-100% / 52 * 0.3);
     z-index: 2;
     box-shadow:
         inset 0 -1px 2px rgba(255, 255, 255, 0.1),
@@ -66,7 +72,7 @@
 
 /* Key Labels */
 .key-label {
-    font-size: 0.65rem;
+    font-size: clamp(0.5rem, 0.8vw, 0.7rem);
     font-weight: 600;
     color: #666;
     pointer-events: none;
@@ -167,46 +173,8 @@
     }
 }
 
-/* Responsive */
-@media (max-width: 1400px) {
-    .piano-key.white {
-        width: 32px;
-    }
-
-    .piano-key.black {
-        width: 20px;
-        margin-left: -10px;
-        margin-right: -10px;
-    }
-}
-
-@media (max-width: 1000px) {
-    .piano-key.white {
-        width: 26px;
-    }
-
-    .piano-key.black {
-        width: 16px;
-        margin-left: -8px;
-        margin-right: -8px;
-    }
-
-    .key-label {
-        font-size: 0.55rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .piano-key.white {
-        width: 20px;
-    }
-
-    .piano-key.black {
-        width: 14px;
-        margin-left: -7px;
-        margin-right: -7px;
-    }
-
+/* Responsive - Ocultar labels en móvil */
+@media (max-width: 600px) {
     .key-label {
         display: none;
     }

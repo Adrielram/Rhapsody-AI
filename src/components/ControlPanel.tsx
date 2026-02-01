@@ -20,27 +20,26 @@ function ControlPanel({
 }: ControlPanelProps) {
     return (
         <div className="control-panel">
-            <div className="control-group">
-                <h3>Conexión</h3>
+            {/* Acciones principales - siempre visibles */}
+            <div className="control-group actions-group">
+                <h3>🎛️ Controles</h3>
 
                 <div className="control-buttons">
-                    {!audioReady && (
-                        <button
-                            className="btn btn-primary"
-                            onClick={onInitAudio}
-                        >
-                            🔊 Activar Audio
-                        </button>
-                    )}
+                    <button
+                        className={`btn ${audioReady ? 'btn-success' : 'btn-primary'}`}
+                        onClick={onInitAudio}
+                        disabled={audioReady}
+                    >
+                        {audioReady ? '✓ Audio Listo' : '🔊 Activar Audio'}
+                    </button>
 
-                    {!isConnected && (
-                        <button
-                            className="btn btn-secondary"
-                            onClick={onRequestMIDI}
-                        >
-                            🎹 Conectar MIDI
-                        </button>
-                    )}
+                    <button
+                        className={`btn ${isConnected ? 'btn-success' : 'btn-secondary'}`}
+                        onClick={onRequestMIDI}
+                        disabled={isConnected}
+                    >
+                        {isConnected ? '✓ MIDI Conectado' : '🎹 Conectar MIDI'}
+                    </button>
                 </div>
 
                 {midiError && (
@@ -52,11 +51,11 @@ function ControlPanel({
                 <div className="status-list">
                     <div className="status-item">
                         <span className={`status-indicator ${audioReady ? 'active' : ''}`} />
-                        <span>Audio {audioReady ? 'Listo' : 'Inactivo'}</span>
+                        <span>Audio: {audioReady ? 'Listo' : 'Inactivo'}</span>
                     </div>
                     <div className="status-item">
                         <span className={`status-indicator ${isConnected ? 'active' : ''}`} />
-                        <span>MIDI {isConnected ? 'Conectado' : 'Desconectado'}</span>
+                        <span>MIDI: {isConnected ? 'Conectado' : 'Desconectado'}</span>
                     </div>
                 </div>
             </div>
